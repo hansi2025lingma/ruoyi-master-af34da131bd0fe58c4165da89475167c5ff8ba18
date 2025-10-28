@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>武汉三日旅游攻略 - 科技版</title>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=您的高德地图key"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #1a1a1a;
+            min-height: 100vh;
+            padding: 20px;
+            color: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 255, 136, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 204, 106, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.05) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2), 0 0 30px rgba(0, 255, 136, 0.1);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(0, 255, 136, 0.4), 0 0 50px rgba(0, 255, 136, 0.2);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 50px 0;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 10px;
+        }
+
+        .weather-section {
+            margin-bottom: 60px;
+            animation: fadeInLeft 0.8s ease 0.2s both;
+        }
+
+        .weather-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .weather-card {
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .weather-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.05), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.4);
+            border-color: #00ff88;
+        }
+
+        .weather-card:hover::before {
+            left: 100%;
+        }
+
+        .weather-card h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .weather-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .temp {
+            font-size: 2.8em;
+            color: #00ff88;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .weather-detail {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+
+        .tips-card {
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 35px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .tips-card h3 {
+            color: #00ff88;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .tips-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tips-card li {
+            padding: 15px 0;
+            padding-left: 35px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            transition: all 0.3s ease;
+        }
+
+        .tips-card li:hover {
+            color: #00ff88;
+            transform: translateX(5px);
+        }
+
+        .tips-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .day-section {
+            margin-bottom: 60px;
+        }
+
+        .day-section:nth-child(3) {
+            animation: fadeInLeft 0.8s ease 0.4s both;
+        }
+
+        .day-section:nth-child(4) {
+            animation: fadeInRight 0.8s ease 0.6s both;
+        }
+
+        .day-section:nth-child(5) {
+            animation: fadeInLeft 0.8s ease 0.8s both;
+        }
+
+        .day-title {
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 25px 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff88, #00cc6a);
+        }
+
+        .day-title h2 {
+            color: #00ff88;
+            font-size: 2.2em;
+            margin-bottom: 8px;
+        }
+
+        .day-title p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .attractions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .attraction-card {
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .attraction-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .attraction-card:hover {
+            transform: translateY(-15px) rotateX(2deg);
+            box-shadow: 0 12px 40px rgba(0, 255, 136, 0.4);
+            border-color: #00ff88;
+        }
+
+        .attraction-card:hover::before {
+            opacity: 1;
+        }
+
+        .attraction-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 204, 106, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff88;
+            font-size: 4em;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attraction-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .attraction-content {
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .attraction-content h3 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            font-size: 1.7em;
+        }
+
+        .attraction-info {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            margin: 12px 0;
+        }
+
+        .attraction-info strong {
+            color: #00ff88;
+        }
+
+        .attraction-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 204, 106, 0.2));
+            color: #00ff88;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 8px 8px 0 0;
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .attraction-tag:hover {
+            background: #00ff88;
+            color: #1a1a1a;
+            transform: scale(1.05);
+        }
+
+        .map-section {
+            margin-top: 60px;
+            animation: fadeInUp 0.8s ease 1s both;
+        }
+
+        .map-container {
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 35px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .map-container h2 {
+            color: #00ff88;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            text-align: center;
+        }
+
+        #map {
+            width: 100%;
+            height: 650px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1200px) {
+            .attractions {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .header p {
+                font-size: 1.1em;
+            }
+
+            .weather-cards,
+            .attractions {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .day-title h2 {
+                font-size: 1.8em;
+            }
+
+            #map {
+                height: 450px;
+            }
+
+            .attraction-content {
+                padding: 20px;
+            }
+
+            .tips-card,
+            .weather-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .temp {
+                font-size: 2.2em;
+            }
+
+            .attraction-image {
+                height: 180px;
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸 武汉三日旅游攻略 🌸</h1>
+            <p>2025年10月29日 - 10月31日 | 探索江城魅力</p>
+        </div>
+
+        <div class="weather-section">
+            <div class="weather-cards">
+                <div class="weather-card scroll-reveal">
+                    <h3>📅 第一天 (10月29日 周三)</h3>
+                    <div class="weather-info">
+                        <div>
+                            <div class="temp">24°C</div>
+                            <div class="weather-detail">☀️ 白天：晴</div>
+                        </div>
+                        <div>
+                            <div class="weather-detail">🌙 夜间：中雨</div>
+                            <div class="weather-detail">🌡️ 11°C</div>
+                        </div>
+                    </div>
+                    <div class="weather-detail">🌬️ 风向：东风 1-3级</div>
+                </div>
+
+                <div class="weather-card scroll-reveal">
+                    <h3>📅 第二天 (10月30日 周四)</h3>
+                    <div class="weather-info">
+                        <div>
+                            <div class="temp">20°C</div>
+                            <div class="weather-detail">🌧️ 白天：小雨</div>
+                        </div>
+                        <div>
+                            <div class="weather-detail">☀️ 夜间：晴</div>
+                            <div class="weather-detail">🌡️ 12°C</div>
+                        </div>
+                    </div>
+                    <div class="weather-detail">🌬️ 风向：北风 1-3级</div>
+                </div>
+
+                <div class="weather-card scroll-reveal">
+                    <h3>📅 第三天 (10月31日 周五)</h3>
+                    <div class="weather-info">
+                        <div>
+                            <div class="temp">21°C</div>
+                            <div class="weather-detail">☀️ 白天：晴</div>
+                        </div>
+                        <div>
+                            <div class="weather-detail">☀️ 夜间：晴</div>
+                            <div class="weather-detail">🌡️ 12°C</div>
+                        </div>
+                    </div>
+                    <div class="weather-detail">🌬️ 风向：北风 1-3级</div>
+                </div>
+            </div>
+
+            <div class="tips-card scroll-reveal">
+                <h3>🎒 旅行小贴士</h3>
+                <ul>
+                    <li><strong>第一天提醒：</strong>白天天气晴好，适合户外游览，但夜间有中雨，建议提前返回酒店，携带雨具。</li>
+                    <li><strong>第二天提醒：</strong>白天有小雨，建议携带雨伞或雨衣，可优先安排室内景点如博物馆参观。</li>
+                    <li><strong>第三天提醒：</strong>天气转晴，是拍照的好时机，适合游览东湖等户外景点。</li>
+                    <li><strong>穿衣建议：</strong>温度12-24°C，建议穿长袖衬衫+薄外套，早晚温差大注意增减衣物。</li>
+                    <li><strong>交通提示：</strong>武汉地铁便利，建议购买地铁一日票，主要景点均可地铁到达。</li>
+                    <li><strong>美食推荐：</strong>必尝热干面、豆皮、鸭脖，户部巷是美食天堂！</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title scroll-reveal">
+                <h2>🌟 第一天：历史文化之旅 (10月29日)</h2>
+                <p>路线：黄鹤楼 → 户部巷 → 楚河汉街</p>
+            </div>
+            <div class="attractions">
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🏯</div>
+                    <div class="attraction-content">
+                        <h3>黄鹤楼</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>蛇山西山坡特1号<br>
+                            <strong>⏰ 开放时间：</strong>08:30-18:00<br>
+                            <strong>🎫 等级：</strong>AAAAA级景区<br>
+                            <strong>⭐ 评分：</strong>4.8分<br>
+                            <strong>💡 推荐理由：</strong>江南三大名楼之一，登楼远眺长江美景，感受千年文化底蕴。
+                        </div>
+                        <div class="attraction-tag">必游景点</div>
+                        <div class="attraction-tag">历史古迹</div>
+                    </div>
+                </div>
+
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🍜</div>
+                    <div class="attraction-content">
+                        <h3>户部巷</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>司门口解放路459号<br>
+                            <strong>⏰ 建议游玩：</strong>1-2小时<br>
+                            <strong>⭐ 评分：</strong>4.5分<br>
+                            <strong>💡 推荐理由：</strong>"汉味小吃第一巷"，热干面、豆皮、鸭脖等武汉特色美食集中地，距黄鹤楼步行约15分钟。
+                        </div>
+                        <div class="attraction-tag">美食街</div>
+                        <div class="attraction-tag">午餐推荐</div>
+                    </div>
+                </div>
+
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🌃</div>
+                    <div class="attraction-content">
+                        <h3>楚河汉街</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>松竹路汉街1号<br>
+                            <strong>⏰ 开放时间：</strong>09:00-17:30<br>
+                            <strong>⭐ 评分：</strong>4.7分<br>
+                            <strong>💡 推荐理由：</strong>中国最长城市商业步行街，集购物、餐饮、文化于一体，夜景绝美（注意：当晚有雨，建议早归）。
+                        </div>
+                        <div class="attraction-tag">休闲购物</div>
+                        <div class="attraction-tag">夜景推荐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title scroll-reveal">
+                <h2>🎨 第二天：文化艺术之旅 (10月30日)</h2>
+                <p>路线：湖北省博物馆 → 武汉大学 → 东湖听涛景区</p>
+            </div>
+            <div class="attractions">
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🏛️</div>
+                    <div class="attraction-content">
+                        <h3>湖北省博物馆</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>东湖路160号<br>
+                            <strong>⏰ 建议游玩：</strong>2-3小时<br>
+                            <strong>⭐ 评分：</strong>4.8分<br>
+                            <strong>💡 推荐理由：</strong>国家一级博物馆,编钟表演不容错过！雨天首选室内景点。需提前预约。
+                        </div>
+                        <div class="attraction-tag">文化场馆</div>
+                        <div class="attraction-tag">雨天首选</div>
+                    </div>
+                </div>
+
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🎓</div>
+                    <div class="attraction-content">
+                        <h3>武汉大学</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>珞珈山八一路299号<br>
+                            <strong>⏰ 建议游玩：</strong>2-3小时<br>
+                            <strong>⭐ 评分：</strong>5.0分<br>
+                            <strong>💡 推荐理由：</strong>中国最美大学之一，民国建筑群、樱花大道（虽非樱花季但建筑依然美丽），距省博约3公里。
+                        </div>
+                        <div class="attraction-tag">校园风光</div>
+                        <div class="attraction-tag">建筑艺术</div>
+                    </div>
+                </div>
+
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🌊</div>
+                    <div class="attraction-content">
+                        <h3>东湖生态旅游风景区</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>沿湖大道16号<br>
+                            <strong>⏰ 开放时间：</strong>全天开放<br>
+                            <strong>🎫 等级：</strong>AAAA级景区<br>
+                            <strong>⭐ 评分：</strong>4.9分<br>
+                            <strong>💡 推荐理由：</strong>中国最大城中湖，听涛、磨山等多个景区可选，建议游览听涛景区。
+                        </div>
+                        <div class="attraction-tag">自然风光</div>
+                        <div class="attraction-tag">湖景漫步</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="day-section">
+            <div class="day-title scroll-reveal">
+                <h2>🙏 第三天：禅意休闲之旅 (10月31日)</h2>
+                <p>路线：归元禅寺 → 古琴台 → 江滩公园</p>
+            </div>
+            <div class="attractions">
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🛕</div>
+                    <div class="attraction-content">
+                        <h3>归元禅寺</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>归元寺路20号<br>
+                            <strong>⏰ 开放时间：</strong>08:00-17:00<br>
+                            <strong>🎫 等级：</strong>AAAA级景区<br>
+                            <strong>⭐ 评分：</strong>4.9分<br>
+                            <strong>💡 推荐理由：</strong>汉族地区佛教全国重点寺院，五百罗汉堂闻名遐迩，建筑精美。需提前预约。
+                        </div>
+                        <div class="attraction-tag">宗教文化</div>
+                        <div class="attraction-tag">建筑艺术</div>
+                    </div>
+                </div>
+
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🎵</div>
+                    <div class="attraction-content">
+                        <h3>古琴台（琴台音乐厅）</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>汉阳区琴台大道<br>
+                            <strong>⏰ 建议游玩：</strong>1小时<br>
+                            <strong>💡 推荐理由：</strong>俞伯牙、钟子期"高山流水遇知音"典故发源地，感受古典音乐文化魅力。
+                        </div>
+                        <div class="attraction-tag">历史遗迹</div>
+                        <div class="attraction-tag">音乐文化</div>
+                    </div>
+                </div>
+
+                <div class="attraction-card scroll-reveal">
+                    <div class="attraction-image">🌅</div>
+                    <div class="attraction-content">
+                        <h3>汉口江滩公园</h3>
+                        <div class="attraction-info">
+                            <strong>📍 地址：</strong>沿江大道江滩<br>
+                            <strong>⏰ 开放时间：</strong>全天开放<br>
+                            <strong>💡 推荐理由：</strong>长江边最美江滩，天气晴朗，适合漫步观江景、看日落，为旅程画上完美句号。
+                        </div>
+                        <div class="attraction-tag">江景休闲</div>
+                        <div class="attraction-tag">日落观赏</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <div class="map-container">
+                <h2>🗺️ 行程路线地图</h2>
+                <div id="map"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 滚动动画观察器
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 初始化地图
+        var map = new AMap.Map('map', {
+            zoom: 11,
+            center: [114.305539, 30.593099],
+            viewMode: '3D',
+            mapStyle: 'amap://styles/dark'
+        });
+
+        // 景点坐标数据
+        var attractions = {
+            day1: [
+                { name: '黄鹤楼', position: [114.302467, 30.544649], icon: '🏯' },
+                { name: '户部巷', position: [114.298068, 30.547412], icon: '🍜' },
+                { name: '楚河汉街', position: [114.340697, 30.557103], icon: '🌃' }
+            ],
+            day2: [
+                { name: '湖北省博物馆', position: [114.365446, 30.561506], icon: '🏛️' },
+                { name: '武汉大学', position: [114.364514, 30.536243], icon: '🎓' },
+                { name: '东湖生态旅游风景区', position: [114.413970, 30.549509], icon: '🌊' }
+            ],
+            day3: [
+                { name: '归元禅寺', position: [114.259018, 30.545268], icon: '🛕' },
+                { name: '古琴台', position: [114.265000, 30.548000], icon: '🎵' },
+                { name: '江滩公园', position: [114.275000, 30.585000], icon: '🌅' }
+            ]
+        };
+
+        // 路线颜色 - 使用科技绿色系
+        var colors = ['#00ff88', '#00cc6a', '#00e676'];
+        var dayNames = ['第一天', '第二天', '第三天'];
+
+        // 绘制路线和标记
+        Object.keys(attractions).forEach((day, dayIndex) => {
+            var dayData = attractions[day];
+            var path = [];
+            
+            // 添加标记
+            dayData.forEach((attraction, index) => {
+                path.push(attraction.position);
+                
+                // 创建自定义标记
+                var marker = new AMap.Marker({
+                    position: attraction.position,
+                    title: attraction.name,
+                    label: {
+                        content: `<div style="background:${colors[dayIndex]};color:#1a1a1a;padding:10px 18px;border-radius:20px;font-weight:bold;box-shadow:0 4px 15px rgba(0,255,136,0.4);">
+                                    ${attraction.icon} ${attraction.name}
+                                  </div>`,
+                        offset: new AMap.Pixel(0, -40)
+                    }
+                });
+                
+                marker.setMap(map);
+                
+                // 添加点击事件
+                marker.on('click', function() {
+                    var infoWindow = new AMap.InfoWindow({
+                        content: `<div style="padding:15px;background:#2d2d2d;color:#fff;border-radius:8px;">
+                                    <h3 style="color:${colors[dayIndex]};margin-bottom:10px;">${dayNames[dayIndex]}: ${attraction.name}</h3>
+                                    <p style="color:rgba(255,255,255,0.8);">景点序号: ${index + 1}</p>
+                                  </div>`
+                    });
+                    infoWindow.open(map, attraction.position);
+                });
+            });
+            
+            // 绘制路线
+            var polyline = new AMap.Polyline({
+                path: path,
+                strokeColor: colors[dayIndex],
+                strokeWeight: 5,
+                strokeStyle: 'solid',
+                strokeOpacity: 0.9,
+                showDir: true,
+                lineJoin: 'round',
+                lineCap: 'round'
+            });
+            
+            polyline.setMap(map);
+        });
+
+        // 添加比例尺
+        map.addControl(new AMap.Scale());
+        
+        // 添加工具栏
+        map.addControl(new AMap.ToolBar({
+            position: {
+                bottom: '20px',
+                right: '20px'
+            }
+        }));
+    </script>
+</body>
+</html>
