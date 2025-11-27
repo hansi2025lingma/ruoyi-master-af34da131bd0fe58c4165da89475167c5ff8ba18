@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--360浏览器优先以webkit内核解析-->
+    <title>灵码介绍</title>
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
+</head>
+
+<body class="gray-bg">
+    <div class="row border-bottom white-bg dashboard-header">
+        <div class="col-sm-3">
+            <h2>通义灵码</h2>
+            <small>扫码体验移动端访问：</small>
+            <br>
+            <br>
+            <img th:src="@{/img/lingma/qr_code.png}" width="100%" style="max-width:264px;" alt="通义灵码二维码">
+            <br>
+        </div>
+        <div class="col-sm-5">
+            <h2>阿里云通义灵码</h2>
+            <p>通义灵码（Alibaba Cloud AI Coding Assistant）是阿里云推出的基于通义大模型的AI智能编码助手。它不仅仅是一个代码补全工具，更是开发者的智能伙伴，能够深度理解代码逻辑，提供<b>智能代码生成</b>、<b>代码解释</b>、<b>单元测试生成</b>、<b>代码优化建议</b>等全方位的开发辅助能力。通过自然语言交互，帮助开发者提升编码效率，降低开发门槛，让编程更加简单高效。</p>
+            <p>
+                <b>当前版本：</b><span>v2.5.0</span>
+            </p>
+            <p>
+                <span class="label label-success">免费使用</span>
+                <span class="label label-primary">多语言支持</span>
+            </p>
+            <br>
+            <p>
+                <a class="btn btn-success btn-outline" href="https://tongyi.aliyun.com/lingma" target="_blank">
+                    <i class="fa fa-cloud"></i> 访问官网
+                </a>
+                <a class="btn btn-primary btn-outline" href="https://help.aliyun.com/zh/lingma/" target="_blank">
+                    <i class="fa fa-book"></i> 帮助文档
+                </a>
+            </p>
+        </div>
+        <div class="col-sm-4">
+            <h4>核心能力：</h4>
+            <ol>
+                <li>智能代码生成：根据注释生成代码实现。</li>
+                <li>行级代码补全：实时智能提示。</li>
+                <li>单元测试生成：自动生成测试用例。</li>
+                <li>代码注释生成：智能添加代码注释。</li>
+                <li>代码解释说明：理解并解释代码逻辑。</li>
+                <li>代码优化建议：提供性能和规范建议。</li>
+                <li>问题诊断修复：识别并修复常见错误。</li>
+                <li>多语言支持：支持主流编程语言。</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>应用场景与集成</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <p><i class="fa fa-code"></i> <b>IDE集成：</b></p>
+                        <ul>
+                            <li>Visual Studio Code</li>
+                            <li>IntelliJ IDEA</li>
+                            <li>PyCharm</li>
+                            <li>WebStorm</li>
+                            <li>其他JetBrains系列IDE</li>
+                        </ul>
+                        <br>
+                        <p><i class="fa fa-laptop"></i> <b>典型应用场景：</b></p>
+                        <ul>
+                            <li>快速原型开发</li>
+                            <li>代码重构优化</li>
+                            <li>学习新技术栈</li>
+                            <li>编写单元测试</li>
+                            <li>代码审查辅助</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-sm-4">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>更新日志</h5>
+                    </div>
+                    <div class="ibox-content no-padding">
+                        <div class="panel-body">
+                            <div class="panel-group" id="version">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5 class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#version" href="#v250">v2.5.0</a><code class="pull-right">2024.12</code>
+                                        </h5>
+                                    </div>
+                                    <div id="v250" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <ol>
+                                                <li>新增多模型切换能力</li>
+                                                <li>增强代码理解能力</li>
+                                                <li>优化代码生成质量</li>
+                                                <li>提升补全响应速度</li>
+                                                <li>新增代码解释功能</li>
+                                                <li>优化用户交互体验</li>
+                                                <li>支持更多编程语言</li>
+                                                <li>修复已知问题</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5 class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#version" href="#v240">v2.4.0</a><code class="pull-right">2024.10</code>
+                                        </h5>
+                                    </div>
+                                    <div id="v240" class="panel-collapse collapse">
+                                        <div class="panel-body">
+                                            <ol>
+                                                <li>优化补全速度</li>
+                                                <li>支持更多IDE插件</li>
+                                                <li>增强代码上下文理解</li>
+                                                <li>新增代码片段推荐</li>
+                                                <li>优化资源占用</li>
+                                                <li>修复补全延迟问题</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5 class="panel-title">
+                                            <a data-toggle="collapse" data-parent="#version" href="#v230">v2.3.0</a><code class="pull-right">2024.08</code>
+                                        </h5>
+                                    </div>
+                                    <div id="v230" class="panel-collapse collapse">
+                                        <div class="panel-body">
+                                            <ol>
+                                                <li>新增代码审查功能</li>
+                                                <li>优化用户体验</li>
+                                                <li>增强安全性检测</li>
+                                                <li>支持团队协作功能</li>
+                                                <li>优化代码注释生成</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-sm-4">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>资源链接</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <p><i class="fa fa-home"></i> 官网：<a href="https://tongyi.aliyun.com/lingma" target="_blank">https://tongyi.aliyun.com/lingma</a></p>
+                        <p><i class="fa fa-book"></i> 帮助文档：<a href="https://help.aliyun.com/zh/lingma/" target="_blank">https://help.aliyun.com/zh/lingma/</a></p>
+                        <p><i class="fa fa-download"></i> 插件下载：</p>
+                        <ul>
+                            <li><a href="https://marketplace.visualstudio.com/" target="_blank">VS Code插件</a></li>
+                            <li><a href="https://plugins.jetbrains.com/" target="_blank">JetBrains插件</a></li>
+                        </ul>
+                        <br>
+                        <p><i class="fa fa-github"></i> 开发者资源：</p>
+                        <ul>
+                            <li><a href="https://help.aliyun.com/zh/lingma/getting-started" target="_blank">快速入门指南</a></li>
+                            <li><a href="https://help.aliyun.com/zh/lingma/user-guide" target="_blank">用户使用手册</a></li>
+                            <li><a href="https://help.aliyun.com/zh/lingma/faq" target="_blank">常见问题FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>特色功能</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <p><i class="fa fa-magic"></i> <b>AI对话助手：</b>支持自然语言交互，快速解决编程问题。</p>
+                        <p><i class="fa fa-shield"></i> <b>代码安全检测：</b>自动识别潜在安全漏洞和代码风险。</p>
+                        <p><i class="fa fa-rocket"></i> <b>性能优化建议：</b>智能分析代码性能，提供优化方案。</p>
+                        <p><i class="fa fa-users"></i> <b>团队协作支持：</b>支持团队共享代码片段和最佳实践。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
